@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+    <!----><link rel="stylesheet" href="./css/style.css">
+    
+                       
+                      
+    <title>りー</title>
+    <!-- ⑤スタイルシートの設定をしよう -->
+    <!--
+                 -->
+</head>
+<body>
+    <h1>あなたの欲しいをチェックします</h1>
+    <!-- 塊ごとにdivタグで区切るようにしましょう。 -->
+    <div>その買い物、ほんとに必要？ AIがあなたの「欲しい！」を分析し、衝動買いリスクや購入動機をチェック。48時間後の再確認機能で、後悔しないお買い物をサポートできるアプリです。
+        <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使い方 | ほんとに買う？</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🛍️ 使い方</h1>
+
+        <p class="subtitle">
+            AIと一緒に、本当に必要な買い物か考えてみよう！
+        </p>
+
+        <div class="result-box">
+
+            <h2>① 商品情報を入力</h2>
+            <p>
+                購入を検討している商品の
+                <strong>商品名・価格・欲しい理由</strong>
+                を入力します。
+            </p>
+
+            <br>
+
+            <h2>② AIが分析</h2>
+            <p>
+                ChatGPT APIを利用して、
+                必要度や衝動買いリスク、
+                購入動機を分析します。
+            </p>
+
+            <br>
+
+            <h2>③ 結果を確認</h2>
+            <p>
+                AIのアドバイスを参考に、
+                購入するかどうかを判断します。
+            </p>
+
+            <br>
+
+            <h2>④ 商品を保存</h2>
+            <p>
+                「それでも欲しい」を押すと、
+                商品情報が保存されます。
+            </p>
+
+            <br>
+
+            <h2>⑤ 48時間後に再確認</h2>
+            <p>
+                時間を空けて再確認することで、
+                一時的な衝動買いかどうかを判断できます。
+            </p>
+
+        </div>
+
+        
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+         <div>
+               <h2>htmlコード</h2>     
+               <pre style="background:#FAFAF9;color:#3f3f46;font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;font-size:13px;line-height:1.7;padding:16px 18px;margin:0;border-radius:4px;overflow-x:auto;white-space:pre;tab-size:4;-moz-tab-size:4;"><code style="font-family:inherit;background:none;padding:0;"><span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">1</span><span style="color:#0f766e;">from</span> flask <span style="color:#0f766e;">import</span> Flask<span style="color:#a1a1aa;">,</span> render_template<span style="color:#a1a1aa;">,</span> request
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">2</span><span style="color:#0f766e;">from</span> openai <span style="color:#0f766e;">import</span> OpenAI
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">3</span><span style="color:#0f766e;">import</span> sqlite3
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">4</span><span style="color:#0f766e;">from</span> datetime <span style="color:#0f766e;">import</span> datetime
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">5</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">6</span>app <span style="color:#71717a;">=</span> Flask<span style="color:#a1a1aa;">(</span>__name__<span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">7</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">8</span>client <span style="color:#71717a;">=</span> OpenAI<span style="color:#a1a1aa;">(</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">9</span>    api_key<span style="color:#71717a;">=</span><span style="color:#7B2CBF;">   "APIキー"
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">11</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">12</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">13</span><span style="color:#8a8a94;font-style:italic;"># DB作成</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">14</span><span style="color:#0f766e;">def</span> <span style="color:#4338ca;">init_db</span><span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span><span style="color:#a1a1aa;">:</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">15</span>    conn <span style="color:#71717a;">=</span> sqlite3<span style="color:#a1a1aa;">.</span>connect<span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"database.db"</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">16</span>    cursor <span style="color:#71717a;">=</span> conn<span style="color:#a1a1aa;">.</span>cursor<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">17</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">18</span>    cursor<span style="color:#a1a1aa;">.</span>execute<span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"""</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">19</span><span style="color:#7B2CBF;">    CREATE TABLE IF NOT EXISTS wishlist (</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">20</span><span style="color:#7B2CBF;">        id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">21</span><span style="color:#7B2CBF;">        product TEXT,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">22</span><span style="color:#7B2CBF;">        price TEXT,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">23</span><span style="color:#7B2CBF;">        reason TEXT,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">24</span><span style="color:#7B2CBF;">        created_at TEXT</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">25</span><span style="color:#7B2CBF;">    )</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">26</span><span style="color:#7B2CBF;">    """</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">27</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">28</span>    conn<span style="color:#a1a1aa;">.</span>commit<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">29</span>    conn<span style="color:#a1a1aa;">.</span>close<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">30</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">31</span>init_db<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">32</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">33</span><span style="color:#a1a1aa;">@app<span style="color:#a1a1aa;">.</span>route</span><span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"/"</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">34</span><span style="color:#0f766e;">def</span> <span style="color:#4338ca;">home</span><span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span><span style="color:#a1a1aa;">:</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">35</span>    <span style="color:#0f766e;">return</span> render_template<span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"index.html"</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">36</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">37</span><span style="color:#a1a1aa;">@app<span style="color:#a1a1aa;">.</span>route</span><span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"/analyze"</span><span style="color:#a1a1aa;">,</span> methods<span style="color:#71717a;">=</span><span style="color:#a1a1aa;">[</span><span style="color:#7B2CBF;">"POST"</span><span style="color:#a1a1aa;">]</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">38</span><span style="color:#0f766e;">def</span> <span style="color:#4338ca;">analyze</span><span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span><span style="color:#a1a1aa;">:</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">39</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">40</span>    product <span style="color:#71717a;">=</span> request<span style="color:#a1a1aa;">.</span>form<span style="color:#a1a1aa;">[</span><span style="color:#7B2CBF;">"product"</span><span style="color:#a1a1aa;">]</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">41</span>    price <span style="color:#71717a;">=</span> request<span style="color:#a1a1aa;">.</span>form<span style="color:#a1a1aa;">[</span><span style="color:#7B2CBF;">"price"</span><span style="color:#a1a1aa;">]</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">42</span>    reason <span style="color:#71717a;">=</span> request<span style="color:#a1a1aa;">.</span>form<span style="color:#a1a1aa;">[</span><span style="color:#7B2CBF;">"reason"</span><span style="color:#a1a1aa;">]</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">43</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">44</span>    prompt <span style="color:#71717a;">=</span> <span><span style="color:#7B2CBF;">f"""</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">45</span><span><span style="color:#7B2CBF;">    あなたは買い物アドバイザーです。</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">46</span><span><span style="color:#7B2CBF;"></span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">47</span><span><span style="color:#7B2CBF;">    商品名:</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">48</span><span><span style="color:#7B2CBF;">    </span><span><span style="color:#a1a1aa;">{</span>product<span style="color:#a1a1aa;">}</span></span><span style="color:#7B2CBF;"></span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">49</span><span><span style="color:#7B2CBF;"></span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">50</span><span><span style="color:#7B2CBF;">    価格:</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">51</span><span><span style="color:#7B2CBF;">    </span><span><span style="color:#a1a1aa;">{</span>price<span style="color:#a1a1aa;">}</span></span><span style="color:#7B2CBF;"></span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">52</span><span><span style="color:#7B2CBF;"></span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">53</span><span><span style="color:#7B2CBF;">    欲しい理由:</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">54</span><span><span style="color:#7B2CBF;">    </span><span><span style="color:#a1a1aa;">{</span>reason<span style="color:#a1a1aa;">}</span></span><span style="color:#7B2CBF;"></span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">55</span><span><span style="color:#7B2CBF;"></span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">56</span><span><span style="color:#7B2CBF;">    以下を出力してください。</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">57</span><span><span style="color:#7B2CBF;"></span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">58</span><span><span style="color:#7B2CBF;">    ・必要度（0〜100）</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">59</span><span><span style="color:#7B2CBF;">    ・衝動買いリスク</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">60</span><span><span style="color:#7B2CBF;">    ・購入動機分析</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">61</span><span><span style="color:#7B2CBF;">    ・アドバイス</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">62</span><span><span style="color:#7B2CBF;">    """</span></span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">63</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">64</span>    response <span style="color:#71717a;">=</span> client<span style="color:#a1a1aa;">.</span>chat<span style="color:#a1a1aa;">.</span>completions<span style="color:#a1a1aa;">.</span>create<span style="color:#a1a1aa;">(</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">65</span>        model<span style="color:#71717a;">=</span><span style="color:#7B2CBF;">"gpt-4o-mini"</span><span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">66</span>        messages<span style="color:#71717a;">=</span><span style="color:#a1a1aa;">[</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">67</span>            <span style="color:#a1a1aa;">{</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">68</span>                <span style="color:#7B2CBF;">"role"</span><span style="color:#a1a1aa;">:</span><span style="color:#7B2CBF;">"user"</span><span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">69</span>                <span style="color:#7B2CBF;">"content"</span><span style="color:#a1a1aa;">:</span>prompt
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">70</span>            <span style="color:#a1a1aa;">}</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">71</span>        <span style="color:#a1a1aa;">]</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">72</span>    <span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">73</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">74</span>    result <span style="color:#71717a;">=</span> response<span style="color:#a1a1aa;">.</span>choices<span style="color:#a1a1aa;">[</span><span style="color:#a16207;">0</span><span style="color:#a1a1aa;">]</span><span style="color:#a1a1aa;">.</span>message<span style="color:#a1a1aa;">.</span>content
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">75</span>    <span style="color:#0f766e;">print</span><span style="color:#a1a1aa;">(</span>result<span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">76</span>    
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">77</span>    <span style="color:#0f766e;">return</span> render_template<span style="color:#a1a1aa;">(</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">78</span>        <span style="color:#7B2CBF;">"result.html"</span><span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">79</span>        result<span style="color:#71717a;">=</span>result<span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">80</span>        product<span style="color:#71717a;">=</span>product<span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">81</span>        price<span style="color:#71717a;">=</span>price<span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">82</span>        reason<span style="color:#71717a;">=</span>reason
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">83</span>    <span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">84</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">85</span><span style="color:#a1a1aa;">@app<span style="color:#a1a1aa;">.</span>route</span><span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"/save"</span><span style="color:#a1a1aa;">,</span> methods<span style="color:#71717a;">=</span><span style="color:#a1a1aa;">[</span><span style="color:#7B2CBF;">"POST"</span><span style="color:#a1a1aa;">]</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">86</span><span style="color:#0f766e;">def</span> <span style="color:#4338ca;">save</span><span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span><span style="color:#a1a1aa;">:</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">87</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">88</span>    product <span style="color:#71717a;">=</span> request<span style="color:#a1a1aa;">.</span>form<span style="color:#a1a1aa;">[</span><span style="color:#7B2CBF;">"product"</span><span style="color:#a1a1aa;">]</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">89</span>    price <span style="color:#71717a;">=</span> request<span style="color:#a1a1aa;">.</span>form<span style="color:#a1a1aa;">[</span><span style="color:#7B2CBF;">"price"</span><span style="color:#a1a1aa;">]</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">90</span>    reason <span style="color:#71717a;">=</span> request<span style="color:#a1a1aa;">.</span>form<span style="color:#a1a1aa;">[</span><span style="color:#7B2CBF;">"reason"</span><span style="color:#a1a1aa;">]</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">91</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">92</span>    conn <span style="color:#71717a;">=</span> sqlite3<span style="color:#a1a1aa;">.</span>connect<span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"database.db"</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">93</span>    cursor <span style="color:#71717a;">=</span> conn<span style="color:#a1a1aa;">.</span>cursor<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">94</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">95</span>    cursor<span style="color:#a1a1aa;">.</span>execute<span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"""</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">96</span><span style="color:#7B2CBF;">    INSERT INTO wishlist</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">97</span><span style="color:#7B2CBF;">    (product, price, reason, created_at)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">98</span><span style="color:#7B2CBF;">    VALUES</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">99</span><span style="color:#7B2CBF;">    (?, ?, ?, ?)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">100</span><span style="color:#7B2CBF;">    """</span><span style="color:#a1a1aa;">,</span><span style="color:#a1a1aa;">(</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">101</span>        product<span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">102</span>        price<span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">103</span>        reason<span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">104</span>        datetime<span style="color:#a1a1aa;">.</span>now<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span><span style="color:#a1a1aa;">.</span>isoformat<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">105</span>    <span style="color:#a1a1aa;">)</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">106</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">107</span>    conn<span style="color:#a1a1aa;">.</span>commit<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">108</span>    conn<span style="color:#a1a1aa;">.</span>close<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">109</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">110</span>    <span style="color:#0f766e;">return</span> <span style="color:#7B2CBF;">"""</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">111</span><span style="color:#7B2CBF;">    &lt;h1&gt;保存しました！&lt;/h1&gt;</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">112</span><span style="color:#7B2CBF;">    &lt;a href="/"&gt;戻る&lt;/a&gt;</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">113</span><span style="color:#7B2CBF;">    """</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">114</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">115</span><span style="color:#0f766e;">if</span> __name__ <span style="color:#71717a;">==</span> <span style="color:#7B2CBF;">"__main__"</span><span style="color:#a1a1aa;">:</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">116</span>    app<span style="color:#a1a1aa;">.</span>run<span style="color:#a1a1aa;">(</span>debug<span style="color:#71717a;">=</span><span style="color:#a16207;">True</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">117</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">118</span>    <span style="color:#0f766e;">from</span> datetime <span style="color:#0f766e;">import</span> timedelta
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">119</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">120</span><span style="color:#a1a1aa;">@app<span style="color:#a1a1aa;">.</span>route</span><span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"/reminder"</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">121</span><span style="color:#0f766e;">def</span> <span style="color:#4338ca;">reminder</span><span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span><span style="color:#a1a1aa;">:</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">122</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">123</span>    conn <span style="color:#71717a;">=</span> sqlite3<span style="color:#a1a1aa;">.</span>connect<span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"database.db"</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">124</span>    cursor <span style="color:#71717a;">=</span> conn<span style="color:#a1a1aa;">.</span>cursor<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">125</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">126</span>    cursor<span style="color:#a1a1aa;">.</span>execute<span style="color:#a1a1aa;">(</span><span style="color:#7B2CBF;">"""</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">127</span><span style="color:#7B2CBF;">    SELECT * FROM wishlist</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">128</span><span style="color:#7B2CBF;">    """</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">129</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">130</span>    items <span style="color:#71717a;">=</span> cursor<span style="color:#a1a1aa;">.</span>fetchall<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">131</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">132</span>    result <span style="color:#71717a;">=</span> <span style="color:#a1a1aa;">[</span><span style="color:#a1a1aa;">]</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">133</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">134</span>    <span style="color:#0f766e;">for</span> item <span style="color:#0f766e;">in</span> items<span style="color:#a1a1aa;">:</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">135</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">136</span>        created <span style="color:#71717a;">=</span> datetime<span style="color:#a1a1aa;">.</span>fromisoformat<span style="color:#a1a1aa;">(</span>item<span style="color:#a1a1aa;">[</span><span style="color:#a16207;">4</span><span style="color:#a1a1aa;">]</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">137</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">138</span>        <span style="color:#0f766e;">if</span> datetime<span style="color:#a1a1aa;">.</span>now<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span> <span style="color:#71717a;">-</span> created <span style="color:#71717a;">&gt;=</span> timedelta<span style="color:#a1a1aa;">(</span>hours<span style="color:#71717a;">=</span><span style="color:#a16207;">48</span><span style="color:#a1a1aa;">)</span><span style="color:#a1a1aa;">:</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">139</span>            result<span style="color:#a1a1aa;">.</span>append<span style="color:#a1a1aa;">(</span>item<span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">140</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">141</span>    conn<span style="color:#a1a1aa;">.</span>close<span style="color:#a1a1aa;">(</span><span style="color:#a1a1aa;">)</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">142</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">143</span>    <span style="color:#0f766e;">return</span> render_template<span style="color:#a1a1aa;">(</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">144</span>        <span style="color:#7B2CBF;">"reminder.html"</span><span style="color:#a1a1aa;">,</span>
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">145</span>        items<span style="color:#71717a;">=</span>result
+<span style="display:inline-block;width:4em;margin-right:1em;padding-right:0.8em;text-align:right;color:#c4c4cb;border-right:1px solid #e4e4e7;user-select:none;-webkit-user-select:none;">146</span>    <span style="color:#a1a1aa;">)</span></code></pre>
+         <!-- ②↓に画像（imagesフォルダにあるtest.png）を挿入してみよう -->
+
+         <!-- ③↓に箇条書きをしてみよう -->
+
+         <!-- ④↓に外部リンクを作ってみよう -->
+
+    </div>
+
+</body>
+</html>
